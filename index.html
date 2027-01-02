@@ -618,7 +618,7 @@ const ttProfile=(()=>{
  countdown(days){const n=Math.max(0,days);if(n<30)return n===1?'Falta 1 dia':'Faltam '+n+' dias';const months=Math.floor(n/30),rest=n%30;return (months===1&&rest===0?'Falta ':'Faltam ')+months+' '+(months===1?'mês':'meses')+(rest?' e '+rest+' '+(rest===1?'dia':'dias'):'')},
  unlockDate(day){const n=Number(day),date=parse(this.planned());return mode&&date&&Number.isInteger(n)&&n>=1&&n<=34?iso(new Date(date.getTime()-(34-n)*dayMs)):''},
  availableDay(day){const n=Number(day),date=this.unlockDate(n);return n<=33&&!!date&&date<=today()},
- availableCelebration(){const date=this.unlockDate(34);return !!date&&date<=today()},
+ availableCelebration(){return true},
  planKeys(){return mode==='consecrated'?{date:'totustuus-renewal-date-v1',done:'totustuus-renewal-completed-days-v1'}:{date:'totustuus-prep-consecration-date-v1',done:'totustuus-prep-completed-days-v1'}},
  planned(){return read(this.planKeys().date)|| (mode==='consecrated'?nextAnniversary(original,today(),false):'') }
  };
@@ -1245,7 +1245,7 @@ updateCalendarLabel();renderDates();renderProgress();renderToday();document.addE
   }
   const note=q('tt-lock-note');
   note.hidden=diff!==null&&diff<=0;
-  note.textContent=diff===null?'Escolha a data da '+eventName()+' para liberar o calendário.':diff>33?p.countdown(diff-33)+' para o início. As etapas serão liberadas conforme o calendário.':'Os dias e as próximas etapas serão liberados nas datas correspondentes.';
+  note.textContent=(diff===null?'Escolha a data da '+eventName()+' para liberar os dias da preparação.':diff>33?p.countdown(diff-33)+' para o início. As etapas serão liberadas conforme o calendário.':'Os dias e as próximas etapas serão liberados nas datas correspondentes.')+' As orientações do dia da '+eventName()+' podem ser consultadas desde já.';
  }
  function refreshLists(diff){applyLocks(diff);
   const isC=consecrated(),mode=p.mode,inPeriod=diff!==null&&diff>=1&&diff<=33,day=inPeriod?34-diff:null,celebration=diff!==null&&diff<=0;
